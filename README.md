@@ -83,14 +83,31 @@ The skill triggers on: `enrich`, `registrant`, `attendee`, `AE assignment`, `ter
 
 ## Contributing Aliases
 
-The alias table is the most valuable part of this skill. When you run an enrichment and discover a company that matched the wrong SFDC account (or didn't match at all), **add it to `aliases.yaml`** and push.
+The alias table is the most valuable part of this skill. It's institutional knowledge that grows with every event. **After each enrichment run, PR your new aliases back to main.**
+
+### Workflow
+
+1. Run an enrichment against a new event list
+2. Review the output — spot any wrong AE matches or companies that fell through to heuristic classification when they should have matched SFDC
+3. Add corrections to `aliases.yaml`
+4. PR back to main so the next person's run is automatically better
+
+### Alias Format
 
 ```yaml
 "Build-A-Bear":
-  sfdc_names: ["Build-A-Bear"]
-  variants: ["Build A Bear", "Build-A-Bear Workshop", "Build-A-Bear Workshop, Inc."]
-  ae: "Ivka Shepard"
+  sfdc_names: ["Build-A-Bear"]                    # SFDC account name(s) to search
+  variants: ["Build A Bear", "Build-A-Bear Workshop"]  # registrant name variants
+  ae: "Ivka Shepard"                               # fallback AE if BQ returns Dev Admin
+  note: "5+ registrant name variants observed."    # optional context
 ```
+
+### When to Add an Alias
+
+- **Wrong AE matched** — the fuzzy search hit a different sub-account (e.g., APAC instead of AMER). Add the alias with the correct SFDC name.
+- **No match found** — a real company fell through to "Small Brand" heuristic. Search BQ manually, find the right account, add the alias.
+- **Abbreviation/acronym** — registrant wrote "ABG" but SFDC has "Authentic Brands Group". Map it.
+- **Parent/subsidiary** — registrant wrote "dd's Discounts" but AE is on "Ross Stores". Map it.
 
 Each event run typically discovers 20-30 new aliases. After 3-4 events, coverage converges toward 95%+ accuracy on recurring Enterprise attendee companies.
 
