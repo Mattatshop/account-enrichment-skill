@@ -1,0 +1,254 @@
+# Known company name aliases: registrant-entered name → SFDC canonical search terms
+# Built from WIRLS 2026 enrichment run. Extend as new events surface new variants.
+# Format: key is the normalized registrant name, sfdc_names are what to search in BQ.
+
+version: 1
+last_updated: "2026-03-17"
+source: "WIRLS registrant enrichment"
+
+aliases:
+  # === Multi-variant brands (registrants use many spellings) ===
+  
+  "Signet Jewelers":
+    sfdc_names: ["Signet Jewelers"]
+    variants: ["Signet", "SIGNET JEWELERS", "Signet Jeweler", "Signet Jewelers, Inc.",
+               "Signet Jewelers INC", "Signet - R2Net Digital Brands Division", "R2Net / Signet"]
+    ae: "Vanessa Buttinger"
+    note: "Global Account. ~10 registrant name variants observed."
+
+  "Build-A-Bear":
+    sfdc_names: ["Build-A-Bear"]
+    variants: ["Build A Bear", "Build-A-Bear Workshop", "Build-A-Bear Workshop, Inc."]
+    ae: "Ivka Shepard"
+
+  "Dollar Tree":
+    sfdc_names: ["Dollar Tree"]
+    variants: ["Dollar Tree Inc.", "Dollar tree"]
+    ae: "Cassie Steinberg"
+
+  "Designer Brands":
+    sfdc_names: ["Designer Brands"]
+    variants: ["DSW", "Designer Brands (DSW)", "Designer Brands International"]
+    ae: "Alexandra Seigenberg"
+    note: "DSW is the retail brand; Designer Brands is the parent."
+
+  # === Abbreviation / Acronym mismatches ===
+
+  "ABG":
+    sfdc_names: ["Authentic Brands Group"]
+    ae: "Haley Bergin"
+
+  "UAA":
+    sfdc_names: ["Under Armour Inc."]
+    ae: "Samantha Schultz"
+
+  "GIII":
+    sfdc_names: ["G-III Apparel"]
+    ae: "Emilio Fernandez"
+
+  "TJX":
+    sfdc_names: ["TJX"]
+    variants: ["TJX Companies"]
+    ae: "Christopher Joannou"
+
+  "NVA":
+    sfdc_names: ["NVA"]
+    ae: "Mo Alhertani"
+
+  "JBL":
+    sfdc_names: ["JBL Professional", "jbl.com"]
+    ae: "John Beringer"
+    note: "Multiple JBL entities in SFDC. The registrant likely means Harman/JBL (GA)."
+
+  # === Punctuation / suffix differences ===
+
+  "A.V. Diamonds":
+    sfdc_names: ["AV Diamonds"]
+    ae: "Insiya Bookwala"
+    note: "SFDC drops the periods."
+
+  "Kohl's":
+    sfdc_names: ["Kohl's, Inc."]
+    ae: "Alexandra Seigenberg"
+    note: "Use REGEXP_CONTAINS for apostrophe."
+
+  "Lowe's":
+    sfdc_names: ["Lowe's Companies"]
+    variants: ["Lowe's Companies Inc."]
+    note: "Use REGEXP_CONTAINS. Multiple sub-accounts."
+
+  "E.l.f.Beauty":
+    sfdc_names: ["e.l.f."]
+    ae: "Evan Guild"
+
+  # === Parent/subsidiary mappings ===
+
+  "dd's Discounts":
+    sfdc_names: ["Ross Stores"]
+    ae: "Aaron Holl"
+    note: "dd's is a Ross Stores subsidiary."
+
+  "Saks Off 5th":
+    sfdc_names: ["Saks Global"]
+    ae: "Aaron Holl"
+
+  "Nordstrom Rack":
+    sfdc_names: ["Nordstrom Inc."]
+    ae: "Nick Herrera"
+
+  "Free People":
+    sfdc_names: ["Free People"]
+    variants: ["Anthropologie, URBN INC"]
+    ae: "Vicki Bodwell"
+    note: "All URBN brands (Free People, Anthropologie, Urban Outfitters) → same AE."
+
+  "Chicos FAS":
+    sfdc_names: ["Chico's FAS"]
+    variants: ["Chico's FAS, Inc.", "Knitwell Group / Chicos FAS"]
+    ae: "Kelsey Bates"
+
+  # === Short name / long SFDC name ===
+
+  "quip":
+    sfdc_names: ["Quip NYC Inc"]
+    ae: "Colin Rowbotham"
+
+  "Mizzen+Main":
+    sfdc_names: ["Mizzen"]
+    variants: ["Mizzen and Main"]
+    ae: "Shauna Cassity"
+
+  "HATCH":
+    sfdc_names: ["Hatch"]
+    variants: ["HATCH Collection"]
+    ae: "Alistar D'Souza"
+    note: "6+ SFDC accounts named 'Hatch'. Prefer AMER Customer (Alistar D'Souza)."
+
+  "Ralph Lauren":
+    sfdc_names: ["Ralph Lauren"]
+    variants: ["Ralph Lauren Corporation"]
+    ae: "John Beringer"
+
+  "Fracture, Inc.":
+    sfdc_names: ["Fracture"]
+    ae: "Cait Malaba"
+
+  "Propper":
+    sfdc_names: ["Propper International"]
+    ae: "Kristin Sutton"
+
+  "Tricoci":
+    sfdc_names: ["tricoci.com"]
+    ae: "Austin Friesen"
+
+  "Cooper's Hawk Winery and Restaurant":
+    sfdc_names: ["Coopers Hawk"]
+    ae: "Nick Essling"
+
+  # === Event-specific company names ===
+
+  "BHG Collection at Walmart (and People Inc.)":
+    sfdc_names: ["Walmart"]
+    ae: "Ryan Kernus"
+    note: "Registrant from Walmart using a project name."
+
+  "Kangol, Bailey, Hats.com (Bollman Hat Co)":
+    sfdc_names: ["Kangol", "Bollman"]
+    note: "Unowned in SFDC as of March 2026."
+
+  "Scott Brothers Global | BrandJourney":
+    sfdc_names: ["Scott Brothers"]
+    note: "EMEA Mid-Mkt. Pipe-separated registrant name."
+
+  "Allergan, an AbbVie company":
+    sfdc_names: ["Allergan"]
+    ae: "Alden Morse"
+
+  # === Added from test run diffs ===
+
+  "Randa Apparel & Accessories":
+    sfdc_names: ["Randa Accessories B2B"]
+    ae: "Taia Gordei"
+    note: "SFDC uses 'Randa Accessories B2B', not the registrant-entered name."
+
+  "Rheem Manufacturing":
+    sfdc_names: ["Rheem"]
+    ae: "Capri Collins"
+
+  "Saks Global":
+    sfdc_names: ["Saks Global"]
+    variants: ["Saks Off 5th"]
+    ae: "Aaron Holl"
+    note: "Multiple Saks entities. Aaron Holl owns the Enterprise prospect."
+
+  "GNC Holdings":
+    sfdc_names: ["GNC Hold"]
+    variants: ["GNC Holdings LLC", "GNC"]
+    ae: "Samantha Schultz"
+    note: "Prefer Enterprise AMER account, not SMB sub-accounts."
+
+  "Boathouse":
+    sfdc_names: ["Boathouse/Blackwell Supply"]
+    ae: "Emily Krieger"
+    note: "SFDC name includes '/Blackwell Supply'. Mid-Mkt Customer AMER."
+
+  "Conair":
+    sfdc_names: ["Conair"]
+    ae: "Giovanni D'Auria"
+    note: "Multiple Conair accounts. Prefer the EMEA Mid-Mkt prospect (D'Auria)."
+
+  "H&M":
+    sfdc_names: ["H&M"]
+    ae: "Meggie Vu"
+    note: "Multiple H&M accounts including Churned. Prefer Customer (Meggie Vu)."
+
+  "Bealls Inc.":
+    sfdc_names: ["Bealls"]
+    ae: "Yasmine Abdul-Hadi"
+
+  "Meijer":
+    sfdc_names: ["Meijer"]
+    variants: ["Meijer, Inc."]
+    ae: "Sam Boakye"
+
+  "Mattress Firm":
+    sfdc_names: ["Mattress Firm"]
+    ae: "Ivka Shepard"
+
+  "Generation Love":
+    sfdc_names: ["Generation Love LLC"]
+    ae: "Kate Tratten"
+
+  "Eosera":
+    sfdc_names: ["Eosera"]
+    ae: "Scot O'Brien"
+
+  "Formulary 55":
+    sfdc_names: ["Formulary 55"]
+    ae: "Estin Guerrero"
+
+  "Ellevest":
+    sfdc_names: ["Ellevest, Inc."]
+    ae: "Makayla Uphill"
+    note: "Churned account."
+
+  "Pattern Brands":
+    sfdc_names: ["Pattern Brands"]
+    ae: "Kyle Daniels"
+
+  "Tricoci":
+    sfdc_names: ["tricoci.com"]
+    ae: "Austin Friesen"
+
+  "NVA":
+    sfdc_names: ["NVA"]
+    ae: "Mo Alhertani"
+
+  "LIKHA":
+    sfdc_names: ["LIKHA -"]
+    ae: "Taylor Phillips"
+    note: "SFDC has trailing dash."
+
+  "Eagle Pipe & Mechanical":
+    sfdc_names: ["Eagle Pipe"]
+    ae: "Tanner Andresen"

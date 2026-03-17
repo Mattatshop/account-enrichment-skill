@@ -1,0 +1,95 @@
+# Classification rules for companies not found in SFDC
+# Applied in priority order — first match wins
+# Uses company name + registrant title as signals
+
+version: 1
+last_updated: "2026-03-17"
+
+categories:
+  not_applicable:
+    label: "N/A"
+    description: "Not a real company entry"
+    rules:
+      - exact_names: ["N/A", "TBA", "n/a", "tba", "NA", "None", "—"]
+      - title_equals_company: true  # "Retail Executive" at "Retail Executive"
+
+  former_exec:
+    label: "Former Exec"
+    description: "Person identifying by former employer, not current company"
+    rules:
+      - name_starts_with: ["Former ", "ex-", "Ex-", "Retired "]
+      - title_contains: ["Former ", "ex-", "Retired "]
+
+  non_profit:
+    label: "Non-Profit"
+    description: "Non-profit, foundation, or charitable organization"
+    rules:
+      - name_contains: ["Foundation", "Association", "Fair Trade", "Habitat for Humanity",
+                         "Heart Association", "Cancer Research", "Soles4Souls"]
+      - name_ends_with: [" Foundation", " Association"]
+
+  academic:
+    label: "Academic"
+    description: "University, school, or academic institution"
+    rules:
+      - name_contains: ["University", "School of", "Center for Retailing",
+                         "College of", "Institute of", "Feinberg School"]
+      - title_contains: ["Professor", "Dean", "Academic Director"]
+
+  exec_search:
+    label: "Exec Search"
+    description: "Executive search, recruiting, or headhunting firm"
+    rules:
+      - name_contains: ["Executive Search", "Search"]
+        title_contains: ["Partner", "Managing Director", "Principal"]
+        requires_both: true
+      - name_contains: ["Egon Zehnder", "Stanton Chase", "JM Search",
+                         "Solomon Page", "Spencer Stuart", "Heidrick"]
+      - name_ends_with: [" Search"]
+
+  coach_consultant:
+    label: "Coach/Consultant"
+    description: "Executive coach, business consultant, or advisory firm"
+    rules:
+      - name_contains: ["Coaching", "Consulting", "Advisory", "Advisors",
+                         "Growth Partners", "Executive Coach"]
+      - title_contains: ["Coach", "Facilitator", "Consultant"]
+        name_not_contains: ["Shopify", "Accenture"]  # exclude real consulting firms in SFDC
+      - name_ends_with: [" Consulting", " Coaching", " Advisory"]
+
+  agency:
+    label: "Agency"
+    description: "Marketing agency, design firm, or service provider not in Shopify Partner table"
+    rules:
+      - name_contains: ["Agency", "Collective", "Sourcing Gals", "Sourcing"]
+      - name_exact: ["ChangeUp", "Colle McVoy", "Statusphere", "Rogue 15",
+                      "PeakActivity", "Envision Horizons", "AAA Growth Agency",
+                      "Thread Advisory Group", "Assemble"]
+      - title_contains: ["Agency"]
+
+  personal_brand:
+    label: "Personal Brand"
+    description: "Speaker, author, influencer, or solo personal brand"
+    rules:
+      - title_contains: ["Author", "Speaker", "Podcast Host", "Bestselling",
+                          "Keynote", "Influencer"]
+      - name_contains: [" Studios"]
+        title_contains: ["Founder", "Owner", "CEO"]
+        requires_both: true
+      - name_exact: ["Fashion is Psychology", "Interiority", "The LOVING Leader",
+                      "SHINE Strategy", "Power of ACRA", "WINS", "Viva voce",
+                      "The English Edit"]
+
+  non_retail:
+    label: "Non-Retail"
+    description: "Company from a non-retail industry (tobacco, energy, medical)"
+    rules:
+      - name_exact: ["PMI US"]
+      - name_contains: ["Pipe & Mechanical", "Oil & Gas"]
+
+  small_brand:
+    label: "Small Brand"
+    description: "Default — small or unknown brand not in SFDC"
+    rules:
+      - default: true
+    note: "Catch-all. If the company has a commerce-related title (VP Ecommerce, CMO, etc.) it's likely a real brand just too small for SFDC."
